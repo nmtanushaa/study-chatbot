@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Study Interview Chatbot</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background: #f4f7fb;
+        color: #333;
+      }
+      .container {
+        max-width: 760px;
+        margin: 50px auto;
+        padding: 20px;
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+      }
+      h1 {
+        margin-top: 0;
+        color: #0f2a52;
+      }
+      textarea {
+        width: 100%;
+        height: 100px;
+        border: 1px solid #b8c2cc;
+        border-radius: 6px;
+        padding: 10px;
+        font-size: 15px;
+      }
+      button {
+        padding: 10px 18px;
+        background: #2979ff;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        font-size: 15px;
+        cursor: pointer;
+      }
+      .response {
+        margin-top: 20px;
+        padding: 18px;
+        background: #eef5ff;
+        border: 1px solid #c4dbff;
+        border-left: 6px solid #2979ff;
+        border-radius: 6px;
+      }
+      .hint {
+        margin-top: 15px;
+        color: #666;
+        font-size: 0.94rem;
+      }
+      .quote {
+        font-style: italic;
+        color: #276d0a;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Study Interview Chatbot</h1>
+      <p>I can answer programming topics, interview tips, and send motivational responses.</p>
+      <form method="post">
+        <input type="hidden" name="q_index" value="{{ q_index|default(0) }}" />
+        <textarea name="question" placeholder="Ask a question...">{{ question }}</textarea>
+        <div style="margin-top: 12px; display:flex; gap: 8px; flex-wrap: wrap; align-items:center;">
+          <button type="submit" name="action" value="ask">Ask</button>
+          <button type="submit" name="action" value="next_question">Next study question</button>
+          <span style="font-size: 0.9rem; color: #444;">Try another faster way: press Next study question to see a prebuilt prompt.</span>
+        </div>
+      </form>
+
+      {% if answer %}
+      <div class="response">
+        <strong>Chatbot:</strong>
+        <p>{{ answer }}</p>
+      </div>
+      {% else %}
+      <div class="hint">
+        Try: "Explain Python generators", "Interview question strategy", "I need motivation for coding".
+      </div>
+      {% endif %}
+
+      <div class="quote">
+        "Practice with purpose, ask questions with curiosity, and celebrate each step forward." 
+      </div>
+    </div>
+  </body>
+</html>
